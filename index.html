@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripBee - Combined Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary: #6C488F;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #F9F9F9;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; }
+        
+        .btn { display: inline-block; padding: 10px 24px; border-radius: 30px; font-weight: 500; cursor: pointer; transition: 0.3s; border: none; font-size: 14px; }
+        .btn-outline { border: 1px solid var(--white); color: var(--white); background: transparent; }
+        .btn-primary { background: var(--white); color: var(--primary); }
+        .btn-primary-solid { background: var(--primary); color: var(--white); }
+
+        .section-title { text-align: center; font-size: 32px; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--text-light); font-size: 14px; margin-bottom: 40px; max-width: 600px; margin-inline: auto; }
+
+        /* --- SHARED NAVBAR --- */
+        .main-nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px;
+            color: var(--white);
+        }
+        .logo { font-size: 24px; font-weight: 700; }
+        .nav-links { display: flex; gap: 30px; list-style: none; font-size: 14px; }
+        .nav-links a { padding-bottom: 5px; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .nav-links a.active { border-bottom: 2px solid var(--white); }
+
+        /* --- HERO SECTIONS --- */
+        .hero {
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero-home { height: 100vh; min-height: 600px; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=80') center/cover; }
+        .hero-about { height: 70vh; min-height: 500px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1920&q=80') center/cover; }
+        .hero-blog { height: 60vh; min-height: 450px; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1920&q=80') center/cover; }
+        
+        .hero h1 { font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+        .hero-home h1 { font-size: 54px; max-width: 800px; }
+        .hero-about h1 { font-size: 64px; margin-bottom: 10px; }
+        .hero-blog h1 { font-size: 54px; max-width: 800px; }
+        .hero p { font-size: 16px; margin-bottom: 30px; }
+        .social-icons { margin-top: 40px; display: flex; gap: 15px; }
+        .social-icons a { width: 40px; height: 40px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--white); }
+
+        /* --- HOME PAGE SPECIFIC --- */
+        .intro-section .container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .intro-text h2 { font-size: 40px; line-height: 1.2; margin-bottom: 20px; }
+        .intro-text h2 span { color: var(--primary); }
+        .intro-text p { color: var(--text-light); margin-bottom: 40px; font-size: 14px; }
+        .stats { display: flex; gap: 40px; }
+        .stat-item h3 { font-size: 32px; font-weight: 700; color: var(--text-dark); }
+        .stat-item p { font-size: 12px; color: var(--text-light); margin: 0; }
+        .intro-images { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .intro-images img { width: 100%; border-radius: 15px; object-fit: cover; }
+        .intro-images img:first-child { grid-column: span 2; height: 250px; }
+        .intro-images img:not(:first-child) { height: 150px; }
+
+        .tours-carousel { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; }
+        .tour-card-lg { min-width: 280px; height: 400px; border-radius: 20px; position: relative; overflow: hidden; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: var(--white); text-align: center; }
+        .tour-card-lg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
+        .tour-card-lg * { position: relative; z-index: 1; }
+
+        .why-choose .container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .why-image img { width: 100%; border-radius: 20px; height: 400px; object-fit: cover; }
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .feature-item i { font-size: 30px; color: var(--primary); margin-bottom: 15px; }
+        .feature-item h4 { font-size: 16px; margin-bottom: 5px; }
+        .feature-item p { font-size: 12px; color: var(--text-light); }
+
+        .popular-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .tour-card { border-radius: 15px; overflow: hidden; }
+        .tour-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 15px; }
+        .tour-info { padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+        .tour-info h4 { font-size: 20px; margin-bottom: 5px; }
+        .tour-info p { font-size: 12px; color: var(--text-light); }
+        .tour-price { text-align: right; }
+        .tour-price h4 { color: var(--text-dark); }
+
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .team-card { position: relative; height: 350px; border-radius: 20px; overflow: hidden; background-size: cover; background-position: top; }
+        .team-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); }
+        .team-info { position: absolute; bottom: 20px; left: 20px; right: 20px; color: var(--white); text-align: center; }
+        .team-info h4 { font-size: 18px; margin-bottom: 2px; }
+        .team-info p { font-size: 12px; color: #ddd; margin-bottom: 10px; }
+        .team-regions { display: flex; justify-content: center; gap: 10px; font-size: 10px; color: #bbb; }
+
+        .cta-banner { background: var(--primary); color: var(--white); text-align: center; padding: 60px 20px; }
+        .cta-banner h2 { font-size: 36px; margin-bottom: 15px; }
+        .cta-banner p { margin-bottom: 30px; font-size: 14px; }
+
+        .faq-contact .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .accordion-item { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; overflow: hidden; }
+        .accordion-header { padding: 15px 20px; background: var(--white); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+        .accordion-content { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.3s ease-in-out; font-size: 13px; color: var(--text-light); }
+        .accordion-item.active .accordion-content { padding: 0 20px 15px 20px; max-height: 100px; }
+
+        .contact-form { border: 1px solid #ddd; padding: 30px; border-radius: 10px; }
+        .contact-form h3 { text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; margin-bottom: 5px; font-weight: 500; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        .form-group textarea { height: 100px; resize: none; }
+
+        /* --- ABOUT PAGE SPECIFIC --- */
+        .timeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 50px; }
+        .timeline-header { display: flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 600; margin-bottom: 15px; }
+        .timeline-header .dot { font-size: 24px; line-height: 1; }
+        .timeline-header .line { height: 1px; background-color: #ddd; flex: 1; }
+        .timeline-item h4 { font-size: 18px; color: var(--primary); margin-bottom: 10px; }
+        .timeline-item p { font-size: 12px; color: var(--text-light); }
+
+        .video-container { position: relative; width: 100%; height: 500px; border-radius: 20px; background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80') center/cover; display: flex; align-items: center; justify-content: center; }
+        .play-btn { width: 80px; height: 80px; background: rgba(255,255,255,0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .play-btn i { color: var(--primary); font-size: 24px; margin-left: 5px; }
+
+        .vision-mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; }
+        .vision h3, .mission h3 { font-size: 32px; color: var(--primary); margin-bottom: 20px; }
+        .vision > p { color: var(--text-light); font-size: 14px; margin-bottom: 30px; }
+        .vision img { width: 100%; border-radius: 15px; height: 300px; object-fit: cover; }
+        .mission-list { display: flex; flex-direction: column; gap: 25px; }
+        .mission-item { display: flex; gap: 20px; align-items: flex-start; }
+        .mission-item .num { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .mission-item h4 { color: var(--primary); font-size: 18px; margin-bottom: 5px; }
+        .mission-item p { font-size: 12px; color: var(--text-light); }
+
+        .stats-banner { background: var(--primary); color: var(--white); padding: 60px 0; text-align: center; }
+        .stats-banner .container { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; }
+        .stats-banner h2 { font-size: 48px; font-weight: 700; }
+
+        /* --- BLOG PAGE SPECIFIC --- */
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 30px; margin-bottom: 50px; }
+        .blog-img-wrapper { position: relative; height: 250px; margin-bottom: 20px; }
+        .blog-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .blog-tags { position: absolute; top: 15px; left: 15px; display: flex; gap: 10px; }
+        .tag { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(5px); color: var(--white); padding: 4px 12px; font-size: 11px; font-weight: 500; border-radius: 4px; }
+        .blog-content h3 { font-size: 22px; margin-bottom: 15px; }
+        .blog-meta { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 12px; color: var(--text-light); }
+        .author-info img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 5px;}
+        .blog-content p { font-size: 13px; color: var(--text-light); margin-bottom: 15px; }
+        .view-post { font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--text-dark); }
+
+        .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .dest-card { position: relative; height: 350px; border-radius: 20px; overflow: hidden; background-size: cover; background-position: center; }
+        .dest-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%); }
+        .dest-info { position: absolute; bottom: 20px; left: 20px; color: var(--white); }
+        .dest-info h4 { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
+        .dest-btn { position: absolute; bottom: 20px; right: 20px; width: 35px; height: 35px; background: var(--white); color: var(--text-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+        /* --- SHARED FOOTER --- */
+        footer { background: linear-gradient(rgba(44, 29, 61, 0.8), rgba(44, 29, 61, 0.95)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80') center/cover; color: var(--white); padding: 80px 0 40px 0; }
+        .newsletter { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 60px; }
+        .newsletter h2 { font-size: 32px; max-width: 500px; line-height: 1.2; }
+        .input-group { background: var(--white); border-radius: 30px; display: flex; overflow: hidden; width: 400px; margin-top: 10px; }
+        .input-group input { flex: 1; border: none; padding: 10px 20px; outline: none; }
+        .footer-links { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 30px; }
+        .footer-col h3 { font-size: 20px; margin-bottom: 15px; }
+        .footer-col p, .footer-col a { font-size: 13px; color: #ccc; margin-bottom: 10px; display: block;}
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .intro-section .container, .why-choose .container, .faq-contact .container, .vision-mission-grid { grid-template-columns: 1fr; }
+            .popular-grid, .blog-grid, .dest-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid, .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+            .newsletter { flex-direction: column; gap: 30px; text-align: center; }
+            .footer-links { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px !important; }
+            .popular-grid, .team-grid, .timeline-grid, .blog-grid, .dest-grid { grid-template-columns: 1fr; }
+            .footer-links { grid-template-columns: 1fr; }
+            .input-group { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="logo">TripBee</div>
+        <ul class="nav-links">
+            <li><a data-target="view-home" class="active" onclick="switchView('view-home')">Home</a></li>
+            <li><a data-target="view-about" onclick="switchView('view-about')">About Us</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a data-target="view-blog" onclick="switchView('view-blog')">Blog</a></li>
+        </ul>
+        <a href="#" class="btn btn-outline">Contact Us</a>
+    </nav>
+
+
+    <div id="view-home" class="page-view">
+        <header class="hero hero-home">
+            <h1>Experience Travel Like Never Before</h1>
+            <p>Discover Hidden Gems And Iconic Landmarks Worldwide With TripBee.<br>Our Dedicated Team Ensures Your Trip Is Seamless.</p>
+            <a href="#" class="btn btn-primary">Take to a Trip <i class="fas fa-arrow-right"></i></a>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </header>
+
+        <section class="intro-section">
+            <div class="container">
+                <div class="intro-text">
+                    <h2><span>TripBee:</span> Your Gateway To Adventure</h2>
+                    <p>We Craft Unforgettable Travel Experiences Tailored Just For You. From Curated Tour Packages And Seamless Bookings To Personalized Itineraries And On-Trip Support.</p>
+                    <div class="stats">
+                        <div class="stat-item"><h3>10,000+</h3><p>Satisfied Travelers</p></div>
+                        <div class="stat-item"><h3>500+</h3><p>Destinations</p></div>
+                    </div>
+                </div>
+                <div class="intro-images">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80" alt="Temple">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="Palms">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400&q=80" alt="City">
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-tours" style="background: var(--bg-light);">
+            <div class="container">
+                <h2 class="section-title">Popular Tours</h2>
+                <p class="section-subtitle">Explore Our Top Destinations Loved By Travelers Worldwide.</p>
+                <div class="popular-grid">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80" alt="Paris">
+                        <div class="tour-info"><div><h4>Paris, France</h4><p>7 Days, 6 Nights</p></div><div class="tour-price"><p>Starts From</p><h4>$1,200</h4></div></div>
+                    </div>
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80" alt="Kyoto">
+                        <div class="tour-info"><div><h4>Kyoto, Japan</h4><p>7 Days, 6 Nights</p></div><div class="tour-price"><p>Starts From</p><h4>$1,200</h4></div></div>
+                    </div>
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=600&q=80" alt="Sydney">
+                        <div class="tour-info"><div><h4>Sydney, Australia</h4><p>7 Days, 6 Nights</p></div><div class="tour-price"><p>Starts From</p><h4>$1,200</h4></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-banner">
+            <div class="container">
+                <h2>Ready To Embark On Your Next Adventure?</h2>
+                <a href="#" class="btn btn-primary">Contact Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="view-about" class="page-view" style="display: none;">
+        <header class="hero hero-about">
+            <h1>About Us</h1>
+            <p>Your Gateway To Adventure</p>
+        </header>
+
+        <section>
+            <div class="container">
+                <div class="intro-text">
+                    <h2><span>TripBee:</span> Your Gateway To Adventure</h2>
+                    <p>We Craft Unforgettable Travel Experiences Tailored Just For You.</p>
+                </div>
+                <div class="timeline-grid">
+                    <div class="timeline-item"><div class="timeline-header"><span class="dot">&bull;</span><span>2021</span><div class="line"></div></div><h4>Foundation</h4><p>Lorem Ipsum Dummy Text.</p></div>
+                    <div class="timeline-item"><div class="timeline-header"><span class="dot">&bull;</span><span>2022</span><div class="line"></div></div><h4>Quality</h4><p>Lorem Ipsum Dummy Text.</p></div>
+                    <div class="timeline-item"><div class="timeline-header"><span class="dot">&bull;</span><span>2023</span><div class="line"></div></div><h4>Sustainability</h4><p>Lorem Ipsum Dummy Text.</p></div>
+                    <div class="timeline-item"><div class="timeline-header"><span class="dot">&bull;</span><span>2024</span><div class="line"></div></div><h4>Global Launch</h4><p>Lorem Ipsum Dummy Text.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding-top: 0;">
+            <div class="container vision-mission-grid">
+                <div class="vision">
+                    <h3>Vision</h3>
+                    <p>Lorem Ipsum Is Simply Dummy Text Of The Printing Industry.</p>
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Snowy Mountains">
+                </div>
+                <div class="mission">
+                    <h3>Mission</h3>
+                    <div class="mission-list">
+                        <div class="mission-item"><div class="num">01</div><div><h4>Exceptional Experiences</h4><p>Dummy text for mission.</p></div></div>
+                        <div class="mission-item"><div class="num">02</div><div><h4>Personalized Service</h4><p>Dummy text for mission.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats-banner">
+            <div class="container">
+                <div><h2>10,000+</h2><p>Satisfied Travelers</p></div>
+                <div><h2>500+</h2><p>Destinations Covered</p></div>
+                <div><h2>150+</h2><p>Expert Guides</p></div>
+            </div>
+        </section>
+    </div>
+
+
+    <div id="view-blog" class="page-view" style="display: none;">
+        <header class="hero hero-blog">
+            <h1>Inspiration For Travel By Real People</h1>
+            <p>Book Smart, Travel Simple</p>
+        </header>
+
+        <section>
+            <div class="container">
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Ocean">
+                            <div class="blog-tags"><span class="tag">Aenean</span></div>
+                        </div>
+                        <div class="blog-content">
+                            <h3>Integer Maecenas Eget</h3>
+                            <div class="blog-meta"><div class="author-info"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=50&q=80"> Joanna</div><span>June 28, 2018</span></div>
+                            <p>Aenean eleifend ante maecenas pulvinar montes lorem et pede.</p>
+                            <a href="#" class="view-post">View Post</a>
+                        </div>
+                    </div>
+                     <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Lake">
+                            <div class="blog-tags"><span class="tag">Aenean</span></div>
+                        </div>
+                        <div class="blog-content">
+                            <h3>Integer Maecenas Eget</h3>
+                            <div class="blog-meta"><div class="author-info"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=50&q=80"> Joanna</div><span>June 28, 2018</span></div>
+                            <p>Aenean eleifend ante maecenas pulvinar montes lorem et pede.</p>
+                            <a href="#" class="view-post">View Post</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--bg-light);">
+            <div class="container">
+                <h2 class="section-title">Top Destination</h2>
+                <div class="dest-grid">
+                    <div class="dest-card" style="background-image: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80');">
+                        <div class="dest-info"><h4>France</h4><p>10 Cities</p></div><div class="dest-btn"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="dest-card" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80');">
+                        <div class="dest-info"><h4>Japan</h4><p>10 Cities</p></div><div class="dest-btn"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="newsletter">
+                <h2>Stay Updated With The Latest Travel News, Tips, And Exclusive Offers</h2>
+                <div style="text-align: right;">
+                    <p>Sign Up For Newsletter Today!</p>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email address">
+                        <button class="btn btn-primary-solid" style="border-radius: 30px; margin: 4px;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col"><h3>TripBee</h3><p>We Curate Exceptional Travel Experiences To Ensure Every Journey Is Unforgettable.</p></div>
+                <div class="footer-col"><h3>About us</h3><a href="#">Company Overview</a><a href="#">Our Team</a></div>
+                <div class="footer-col"><h3>Support</h3><a href="#">FAQ</a><a href="#">Contact Us</a></div>
+                <div class="footer-col"><h3>Legal</h3><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchView(viewId) {
+            // 1. Hide all page views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.style.display = 'none';
+            });
+            
+            // 2. Show the targeted page view
+            document.getElementById(viewId).style.display = 'block';
+
+            // 3. Remove 'active' class from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // 4. Add 'active' class to the clicked nav link
+            const activeLink = document.querySelector(`.nav-links a[data-target="${viewId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // 5. Scroll back to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
